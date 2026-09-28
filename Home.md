@@ -78,3 +78,38 @@ I went to tools --> options --> Server Certs ---> Save
 Then Windows + R ---> certmgr.msc ---> Trusted Root Certification Authority (Left hand side) --> right click on the sub folder certificates --> All Tasks --> Import ---> File path of where you saved the certificate
 
 <img width="912" height="835" alt="image" src="https://github.com/user-attachments/assets/11ea54f7-2f7b-48fd-aa71-20c78ae41466" />
+
+### Troubleshooting: Manual Browser Proxy Configuration (If "Launch Browser" Fails)
+
+When using OWASP ZAP (especially the cross-platform launcher), the automated **Launch Browser** feature may throw a `The provided browser was not found` error due to missing or mismatched Selenium WebDrivers[cite: 1, 4]. 
+
+You can bypass the automated launcher entirely by routing an independent browser session through ZAP's local proxy[cite: 1, 5].
+
+---
+
+#### 1. Verify ZAP Proxy Listener
+Ensure ZAP is actively listening for incoming traffic:
+* Navigate to **Tools** > **Options** > **Network** > **Local Servers/Proxies**.
+* Confirm the listener address is set to `localhost` (or `127.0.0.1`) on port `8080`[cite: 5].
+
+---
+
+#### 2. Install the ZAP Root CA Certificate
+To inspect HTTPS/TLS traffic without browser security warnings (`NET::ERR_CERT_AUTHORITY_INVALID`)[cite: 6]:
+1. In ZAP, navigate to **Tools** > **Options** > **Network** > **Server Certificates**.
+2. Under **Root CA Certificate**, click **Save...** and export the certificate (e.g., `zap_root_ca.cer`).
+3. Press `Win + R`, enter `certmgr.msc`, and press **Enter** to open the Windows Certificate Manager.
+4. Expand **Trusted Root Certification Authorities** > right-click **Certificates** > select **All Tasks** > **Import...**.
+5. Browse to your exported `.cer` file, finish the wizard to place it in the *Trusted Root Certification Authorities* store, and accept the security prompt.
+
+---
+
+#### 3. Route Browser Traffic Through ZAP
+Instead of altering system-wide network settings, launch an isolated browser session configured strictly for ZAP traffic:
+
+* Open the **Run** dialog (`Win + R`) and execute:
+  ```cmd
+  "C:\Program Files\Google\Chrome\Application\chrome.exe" --proxy-server="[http://127.0.0.1:8080](http://127.0.0.1:8080)" --user-data-dir="%TEMP%\zap-chrome"
+
+
+4. Confirm Manual InterceptionDismiss any automated browser launch errors inside ZAP.   Navigate to your target application (e.g., http://testphp.vulnweb.com) directly inside the proxy-configured browser window.   Return to ZAP to verify that target HTTP/HTTPS traffic is populating in the Sites tree and History tab with 200 OK status codes.   Proceed with manual exploration, spidering, or active scanning directly from the ZAP interface.   
