@@ -71,3 +71,10 @@ INSTRUCTIONS
 
 <img width="1180" height="921" alt="image" src="https://github.com/user-attachments/assets/4f8bfaa6-09b3-41ca-a34f-8fc1edbba648" />
 
+I was still getting the no browser found error.
+
+I went to tools --> options --> Server Certs ---> Save
+
+Then Windows + R ---> certmgr.msc ---> Trusted Root Certification Authority (Left hand side) --> right click on the sub folder certificates --> All Tasks --> Import ---> File path of where you saved the certificate
+
+<img width="912" height="835" alt="image" src="https://github.com/user-attachments/assets/11ea54f7-2f7b-48fd-aa71-20c78ae41466" />
