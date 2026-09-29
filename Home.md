@@ -150,5 +150,25 @@ Each alert includes details such as:
 <img width="1147" height="1469" alt="image" src="https://github.com/user-attachments/assets/e7cf8af2-2cbb-4a85-83b6-3f799595b014" />
 
 
+<img width="2275" height="1415" alt="image" src="https://github.com/user-attachments/assets/eb654e2f-8645-45ac-93a0-d9de47835fa5" />
 
+
+I generated as a hub report and took the information there and formatted it into a table like the one beloww
+
+| Severity | Vulnerability | Number of Alerts | Notes / Analyst Interpretation |
+| :--- | :--- | :---: | :--- |
+| 🟠 **Medium** | **Absence of Anti-CSRF Tokens** | 2 | Anti-CSRF tokens were missing on HTML submission forms (`/feedback.jsp` and `/login.jsp`), leaving state-changing requests vulnerable to Cross-Site Request Forgery (CSRF).[cite: 3] |
+| 🟠 **Medium** | **Content Security Policy (CSP) Header Not Set** | Systemic | The server does not define a `Content-Security-Policy` HTTP header across tested endpoints, reducing baseline browser defense against XSS and data injection attacks.[cite: 3] |
+| 🟠 **Medium** | **Missing Anti-clickjacking Header** | Systemic | Neither `X-Frame-Options` nor a CSP `frame-ancestors` directive is configured, leaving pages susceptible to UI redressing and clickjacking within framing contexts.[cite: 3] |
+| 🟠 **Medium** | **Secure Pages Include Mixed Content (Including Scripts)** | 1 | HTTPS pages load active script resources over insecure HTTP (`http://demo-analytics.testfire.net/urchin.js`), which exposes users to man-in-the-middle script tampering.[cite: 3] |
+| 🟠 **Medium** | **Sub Resource Integrity Attribute Missing** | 1 | Script elements fetched from external domains lack `integrity` attributes, preventing verification that third-party code has not been altered or compromised.[cite: 3] |
+| 🟡 **Low** | **Cross-Domain JavaScript Source File Inclusion** | 1 | External script source inclusion was detected from a third-party domain without pinned origin controls.[cite: 3] |
+| 🟡 **Low** | **HTTPS Content Available via HTTP** | 1 | Protected resources served over HTTPS remain accessible through unencrypted HTTP without an automatic forced redirect.[cite: 3] |
+| 🟡 **Low** | **Secure Pages Include Mixed Content** | 1 | Passive content (such as embedded objects/Flash cab files) is loaded over plain HTTP inside HTTPS sessions.[cite: 3] |
+| 🟡 **Low** | **Server Leaks Version Information via "Server" Header** | Systemic | The `Server` response header discloses detailed web container banner information (`Apache-Coyote/1.1`), simplifying reconnaissance for targeted version exploits.[cite: 3] |
+| 🟡 **Low** | **Strict-Transport-Security Header Not Set** | Systemic | The application fails to serve `Strict-Transport-Security` (HSTS) headers, allowing potential downgrade attacks on user connections.[cite: 3] |
+| 🟡 **Low** | **X-Content-Type-Options Header Missing** | Systemic | Missing `X-Content-Type-Options: nosniff` header permits legacy MIME-sniffing behavior that can cause browsers to misinterpret response content types.[cite: 3] |
+| 🔵 **Informational** | **Information Disclosure - Suspicious Comments** | 1 | HTML source comments exposed internal administration contact details and phone numbers within `/login.jsp`.[cite: 3] |
+| 🔵 **Informational** | **Modern Web Application** | 1 | Navigation structures utilize non-traditional anchor references, characteristic of single-page or dynamic JavaScript frontends.[cite: 3] |
+| 🔵 **Informational** | **Re-examine Cache-control Directives** | Systemic | Cache-control directives are missing or permissive on dynamic pages, risking local or proxy caching of sensitive session data.[cite: 3] |
 
