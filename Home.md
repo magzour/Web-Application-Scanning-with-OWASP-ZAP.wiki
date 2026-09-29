@@ -58,6 +58,8 @@ INSTRUCTIONS
 
 
 ** ISSUE the provided browser was not found
+             -Check first to make sure that test.php.vuln is not down. If it is up and you are unable to open browser then follow these steps
+             - If it is down then enter one the other options from above into the target
 
 <img width="1176" height="883" alt="image" src="https://github.com/user-attachments/assets/70149618-2a33-4220-8691-0ce518a5a540" />
 
@@ -113,3 +115,40 @@ Instead of altering system-wide network settings, launch an isolated browser ses
 
 
 4. Confirm Manual InterceptionDismiss any automated browser launch errors inside ZAP.   Navigate to your target application (e.g., http://testphp.vulnweb.com) directly inside the proxy-configured browser window.   Return to ZAP to verify that target HTTP/HTTPS traffic is populating in the Sites tree and History tab with 200 OK status codes.   Proceed with manual exploration, spidering, or active scanning directly from the ZAP interface.   
+
+
+Once you hace completed above you will see the hud menu.
+
+<img width="2241" height="1325" alt="image" src="https://github.com/user-attachments/assets/99f47672-a38a-4683-8618-9d7b5dd8ee5d" />
+
+
+Go through the site and click on links enter information if possible
+
+You will begin a manual scan by following these steps
+
+ Select the site in the left toolbar --> right click --> Attack --> Active Scan --> Start Scan (Make no changes)
+
+<img width="1121" height="1305" alt="image" src="https://github.com/user-attachments/assets/e1372639-f979-4347-94ce-4e6a4e12b1d8" />
+
+
+Once the Active Scan is complete, ZAP displays all identified vulnerabilities in the Alerts tab. This
+section allows you to assess ZAP's findings, categorize risks, and prepare your report.
+1. Understanding the Alerts
+The Alerts panel groups findings by severity:
+● High – Critical issues that allow full compromise
+● Medium – Common web weaknesses
+● Low – Minor configuration weaknesses
+● Informational – Helpful insights, not exploitable alone
+Each alert includes details such as:
+● URL
+● Risk Level
+● Parameter
+● Attack / Evidence
+● Description & Solution
+
+
+<img width="1147" height="1469" alt="image" src="https://github.com/user-attachments/assets/e7cf8af2-2cbb-4a85-83b6-3f799595b014" />
+
+
+
+
